@@ -1,0 +1,79 @@
+<view class="detail-page" wx:if="{{diary}}">
+  <!-- 图片轮播 -->
+  <swiper class="media-swiper" indicator-dots autoplay circular wx:if="{{diary.media && diary.media.length > 0}}">
+    <swiper-item wx:for="{{diary.media}}" wx:key="mediaId">
+      <image src="{{item.fileUrl}}" mode="aspectFill" class="swiper-img" bindtap="previewImage" data-url="{{item.fileUrl}}"></image>
+    </swiper-item>
+  </swiper>
+  <block wx:if="{{!(diary.media && diary.media.length > 0) && diary.coverImage}}">
+    <image class="single-cover" src="{{diary.coverImage}}" mode="aspectFill"></image>
+  </block>
+
+  <!-- 日记内容 -->
+  <view class="content-section">
+    <view class="author-row">
+      <image class="avatar" src="{{diary.avatar}}" mode="aspectFill"></image>
+      <view class="author-info">
+        <text class="author-name">{{diary.nickname}}</text>
+        <text class="post-time">{{diary.timeAgo}}</text>
+      </view>
+      <view class="owner-actions" wx:if="{{isOwner}}">
+        <view class="btn-edit-sm" bindtap="editDiary"><view class="svg-icon svg-icon-sm icon-edit"></view> 编辑</view>
+        <view class="btn-delete-sm" bindtap="deleteDiary"><view class="svg-icon svg-icon-sm icon-trash"></view> 删除</view>
+      </view>
+    </view>
+
+    <text class="diary-title">{{diary.title}}</text>
+    <text class="diary-content">{{diary.content}}</text>
+
+    <view class="location-row" wx:if="{{diary.location}}">
+      <view class="svg-icon svg-icon-sm icon-location"></view>
+      <text class="loc-name">{{diary.location}}</text>
+      <text class="loc-coords">{{diary.longitude}}, {{diary.latitude}}</text>
+    </view>
+
+    <!-- 互动栏 -->
+    <view class="action-bar">
+      <view class="action-item {{liked ? 'liked' : ''}}" bindtap="toggleLike">
+        <view class="svg-icon {{liked ? 'icon-heart-fill' : 'icon-heart'}}"></view>
+        <text>{{likeCount}}</text>
+      </view>
+      <view class="action-item" bindtap="scrollToComments">
+        <view class="svg-icon icon-message"></view>
+        <text>评论 {{comments.length}}</text>
+      </view>
+      <view class="action-item" bindtap="shareDiary">
+        <view class="svg-icon icon-share"></view>
+        <text>分享</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 评论区 -->
+  <view class="comment-section" id="comment-section">
+    <view class="section-title">评论 ({{comments.length}})</view>
+
+    <view class="comment-list">
+      <view class="comment-item" wx:for="{{comments}}" wx:key="commentId">
+        <image class="avatar-sm" src="{{item.avatar}}" mode="aspectFill"></image>
+        <view class="comment-body">
+          <view class="comment-header">
+            <text class="comment-author">{{item.nickname}}</text>
+            <text class="comment-time">{{item.timeAgo}}</text>
+          </view>
+          <text class="comment-text">{{item.content}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="empty-comments" wx:if="{{comments.length === 0}}">
+      <text>暂无评论，快来发表第一条评论吧</text>
+    </view>
+  </view>
+
+  <!-- 评论输入框 -->
+  <view class="comment-input-bar">
+    <input class="comment-input" placeholder="写下你的评论..." value="{{commentText}}" bindinput="onCommentInput" confirm-type="send" bindconfirm="submitComment" />
+    <view class="btn-send {{commentText ? 'active' : ''}}" bindtap="submitComment">发送</view>
+  </view>
+</view>

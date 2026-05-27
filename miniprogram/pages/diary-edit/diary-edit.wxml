@@ -1,0 +1,45 @@
+<view class="edit-page">
+  <view class="form-card">
+    <view class="form-group">
+      <text class="form-label">标题</text>
+      <input class="form-input" placeholder="给日记起个标题吧" value="{{title}}" bindinput="onInput" data-field="title" />
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">内容</text>
+      <textarea class="form-textarea" placeholder="记录你的旅行故事..." value="{{content}}" bindinput="onInput" data-field="content" maxlength="2000" auto-height />
+      <text class="char-count">{{content.length || 0}}/2000</text>
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">图片</text>
+      <view class="image-grid">
+        <view class="image-item" wx:for="{{images}}" wx:key="index">
+          <image src="{{item}}" mode="aspectFill" class="preview-img"></image>
+          <view class="remove-btn" bindtap="removeImage" data-index="{{index}}">×</view>
+        </view>
+        <view class="image-add" bindtap="chooseImage" wx:if="{{images.length < 9}}">
+          <text class="add-icon">+</text>
+          <text class="add-text">添加图片</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">位置</text>
+      <view class="location-picker" bindtap="chooseLocation">
+        <view class="svg-icon svg-icon-sm icon-location"></view>
+        <text class="loc-value" wx:if="{{location}}">{{location}}</text>
+        <text class="loc-placeholder" wx:else>点击选择位置</text>
+        <view class="svg-icon svg-icon-sm icon-chevron"></view>
+      </view>
+      <view class="coords-row" wx:if="{{longitude && latitude}}">
+        <text class="coords-text">经度: {{longitude}} | 纬度: {{latitude}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="submit-area">
+    <button class="btn-publish" bindtap="onSubmit">{{isEdit ? '保存修改' : '发布日记'}}</button>
+  </view>
+</view>

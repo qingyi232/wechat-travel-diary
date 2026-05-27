@@ -1,0 +1,98 @@
+<view class="index-page">
+  <!-- 顶部位置栏 -->
+  <view class="location-bar" bindtap="getLocation">
+    <view class="svg-icon svg-icon-sm icon-location"></view>
+    <text class="loc-text">{{locationName || '点击获取位置'}}</text>
+    <text class="loc-coords" wx:if="{{longitude}}">{{longitude}}, {{latitude}}</text>
+    <view class="svg-icon svg-icon-sm icon-chevron"></view>
+  </view>
+
+  <!-- 推荐模块 -->
+  <view class="section recommend-section" wx:if="{{spotRecs.length > 0 || foodRecs.length > 0}}">
+    <view class="section-header">
+      <text class="section-title">附近推荐</text>
+      <view class="tab-switch">
+        <text class="tab-item {{recTab === 'spot' ? 'active' : ''}}" bindtap="switchRecTab" data-tab="spot">景点</text>
+        <text class="tab-item {{recTab === 'food' ? 'active' : ''}}" bindtap="switchRecTab" data-tab="food">美食</text>
+      </view>
+    </view>
+    <scroll-view scroll-x class="rec-scroll" wx:if="{{recTab === 'spot'}}">
+      <view class="rec-card" wx:for="{{spotRecs}}" wx:key="recId">
+        <image class="rec-image" src="{{item.coverImage || '/images/placeholder.svg'}}" mode="aspectFill" binderror="onRecImageError" data-index="{{index}}" data-tab="spot"></image>
+        <view class="rec-info">
+          <text class="rec-name">{{item.name}}</text>
+          <view class="rec-meta">
+            <view class="svg-icon svg-icon-sm icon-star"></view>
+            <text class="rec-rating">{{item.rating}}</text>
+            <text class="rec-distance" wx:if="{{item.distance}}">{{item.distanceText}}</text>
+          </view>
+          <text class="rec-category">{{item.category}}</text>
+          <text class="rec-coords">{{item.longitude}}, {{item.latitude}}</text>
+        </view>
+      </view>
+    </scroll-view>
+    <scroll-view scroll-x class="rec-scroll" wx:if="{{recTab === 'food'}}">
+      <view class="rec-card" wx:for="{{foodRecs}}" wx:key="recId">
+        <image class="rec-image" src="{{item.coverImage || '/images/placeholder.svg'}}" mode="aspectFill" binderror="onRecImageError" data-index="{{index}}" data-tab="food"></image>
+        <view class="rec-info">
+          <text class="rec-name">{{item.name}}</text>
+          <view class="rec-meta">
+            <view class="svg-icon svg-icon-sm icon-star"></view>
+            <text class="rec-rating">{{item.rating}}</text>
+            <text class="rec-distance" wx:if="{{item.distance}}">{{item.distanceText}}</text>
+          </view>
+          <text class="rec-desc">{{item.description}}</text>
+          <text class="rec-coords">{{item.longitude}}, {{item.latitude}}</text>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 日记列表 -->
+  <view class="section diary-section">
+    <view class="section-header">
+      <text class="section-title">旅行日记</text>
+      <view class="header-btns">
+        <view class="btn-checkin" bindtap="mapCheckin"><view class="svg-icon svg-icon-sm icon-location" style="margin-right:6rpx;"></view>打卡</view>
+        <view class="btn-add" bindtap="goCreateDiary">+ 写日记</view>
+      </view>
+    </view>
+
+    <view class="diary-list">
+      <view class="diary-card" wx:for="{{diaries}}" wx:key="diaryId" bindtap="goDiaryDetail" data-id="{{item.diaryId}}">
+        <image class="diary-cover" src="{{item.coverImage || (item.media && item.media.length > 0 ? item.media[0].fileUrl : '')}}" mode="aspectFill" wx:if="{{item.coverImage || (item.media && item.media.length > 0)}}" binderror="onDiaryImageError" data-index="{{index}}"></image>
+        <view class="diary-body">
+          <view class="diary-author">
+            <image class="avatar-sm" src="{{item.avatar}}" mode="aspectFill"></image>
+            <text class="author-name">{{item.nickname}}</text>
+            <text class="diary-time">{{item.timeAgo}}</text>
+          </view>
+          <text class="diary-title">{{item.title}}</text>
+          <text class="diary-excerpt">{{item.content}}</text>
+          <view class="diary-footer">
+            <view class="diary-location" wx:if="{{item.location}}">
+              <view class="svg-icon svg-icon-sm icon-location"></view>
+              <text>{{item.location}}</text>
+            </view>
+            <view class="diary-stats">
+              <view class="stat-item"><view class="svg-icon svg-icon-sm icon-heart"></view><text>{{item.likeCount || 0}}</text></view>
+              <view class="stat-item"><view class="svg-icon svg-icon-sm icon-message"></view><text>{{item.commentCount || 0}}</text></view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="empty-state" wx:if="{{!loading && diaries.length === 0}}">
+      <view class="svg-icon svg-icon-xl icon-map"></view>
+      <text class="empty-text">暂无日记，快去记录你的旅行吧</text>
+    </view>
+
+    <view class="loading-more" wx:if="{{loading}}">
+      <text>加载中...</text>
+    </view>
+    <view class="no-more" wx:if="{{noMore && diaries.length > 0}}">
+      <text>— 没有更多了 —</text>
+    </view>
+  </view>
+</view>

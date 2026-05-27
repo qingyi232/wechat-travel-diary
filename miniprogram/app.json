@@ -1,0 +1,55 @@
+{
+  "pages": [
+    "pages/login/login",
+    "pages/index/index",
+    "pages/trip/trip",
+    "pages/profile/profile",
+    "pages/diary-detail/diary-detail",
+    "pages/diary-edit/diary-edit",
+    "pages/trip-detail/trip-detail"
+  ],
+  "window": {
+    "backgroundTextStyle": "dark",
+    "navigationBarBackgroundColor": "#3A7D6A",
+    "navigationBarTitleText": "旅行日记",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#FAFAF8"
+  },
+  "tabBar": {
+    "color": "#8A9A8C",
+    "selectedColor": "#3A7D6A",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "images/tab-home.png",
+        "selectedIconPath": "images/tab-home-active.png"
+      },
+      {
+        "pagePath": "pages/trip/trip",
+        "text": "行程",
+        "iconPath": "images/tab-trip.png",
+        "selectedIconPath": "images/tab-trip-active.png"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的",
+        "iconPath": "images/tab-profile.png",
+        "selectedIconPath": "images/tab-profile-active.png"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json",
+  "style": "v2",
+  "permission": {
+    "scope.userLocation": {
+      "desc": "你的位置信息将用于推荐附近景点和美食"
+    }
+  },
+  "requiredPrivateInfos": [
+    "getLocation",
+    "chooseLocation"
+  ]
+}

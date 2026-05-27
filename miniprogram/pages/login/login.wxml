@@ -1,0 +1,59 @@
+<view class="login-page">
+  <view class="login-hero">
+    <image class="hero-image" src="https://picsum.photos/seed/travel-hero/800/600" mode="aspectFill"></image>
+    <view class="hero-overlay">
+      <view class="hero-title">旅行日记</view>
+      <view class="hero-subtitle">记录每一段旅程的美好时光</view>
+    </view>
+  </view>
+
+  <view class="login-content">
+    <view class="login-features">
+      <view class="feature-item">
+        <view class="feature-dot"></view>
+        <view class="feature-text">图文记录</view>
+      </view>
+      <view class="feature-item">
+        <view class="feature-dot"></view>
+        <view class="feature-text">轨迹打卡</view>
+      </view>
+      <view class="feature-item">
+        <view class="feature-dot"></view>
+        <view class="feature-text">行程规划</view>
+      </view>
+      <view class="feature-item">
+        <view class="feature-dot"></view>
+        <view class="feature-text">美食推荐</view>
+      </view>
+    </view>
+
+    <view class="login-actions">
+      <button class="btn-login" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">
+        微信快捷登录
+      </button>
+      <view class="login-hint">登录即表示同意《用户协议》和《隐私政策》</view>
+    </view>
+
+    <view class="test-login" wx:if="{{showTestLogin}}">
+      <view class="divider-text">
+        <view class="line"></view>
+        <text>测试登录</text>
+        <view class="line"></view>
+      </view>
+      <view class="test-users">
+        <view class="test-user" bindtap="onTestLogin" data-id="1">
+          <image src="https://picsum.photos/seed/face1/60/60" class="test-avatar"></image>
+          <text>旅行小达人</text>
+        </view>
+        <view class="test-user" bindtap="onTestLogin" data-id="2">
+          <image src="https://picsum.photos/seed/face2/60/60" class="test-avatar"></image>
+          <text>摄影爱好者</text>
+        </view>
+        <view class="test-user" bindtap="onTestLogin" data-id="3">
+          <image src="https://picsum.photos/seed/face3/60/60" class="test-avatar"></image>
+          <text>美食探索家</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,172 @@
+@import './styles/icons.wxss';
+
+page {
+  background-color: #FAFAF8;
+  color: #2C3E2D;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  font-size: 28rpx;
+  line-height: 1.6;
+}
+
+.container {
+  padding: 24rpx;
+}
+
+.card {
+  background: #FFFFFF;
+  border-radius: 20rpx;
+  padding: 28rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 2rpx 16rpx rgba(44, 62, 45, 0.06);
+}
+
+.btn-primary {
+  background: #3A7D6A;
+  color: #FFFFFF;
+  border-radius: 48rpx;
+  padding: 20rpx 48rpx;
+  font-size: 30rpx;
+  font-weight: 500;
+  text-align: center;
+  border: none;
+}
+
+.btn-primary::after {
+  border: none;
+}
+
+.btn-secondary {
+  background: transparent;
+  color: #3A7D6A;
+  border: 2rpx solid #3A7D6A;
+  border-radius: 48rpx;
+  padding: 18rpx 48rpx;
+  font-size: 30rpx;
+  font-weight: 500;
+  text-align: center;
+}
+
+.btn-warm {
+  background: #E8A87C;
+  color: #FFFFFF;
+  border-radius: 48rpx;
+  padding: 20rpx 48rpx;
+  font-size: 30rpx;
+  font-weight: 500;
+  text-align: center;
+  border: none;
+}
+
+.text-primary {
+  color: #3A7D6A;
+}
+
+.text-secondary {
+  color: #8A9A8C;
+}
+
+.text-warm {
+  color: #E8A87C;
+}
+
+.text-accent {
+  color: #D4A574;
+}
+
+.section-title {
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #2C3E2D;
+  margin-bottom: 20rpx;
+}
+
+.divider {
+  height: 1rpx;
+  background: #E8EDE9;
+  margin: 24rpx 0;
+}
+
+.flex-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.flex-between {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.avatar {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.avatar-sm {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.tag {
+  display: inline-block;
+  background: rgba(58, 125, 106, 0.1);
+  color: #3A7D6A;
+  font-size: 22rpx;
+  padding: 4rpx 16rpx;
+  border-radius: 20rpx;
+  margin-right: 12rpx;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 100rpx 0;
+}
+
+.empty-state .empty-icon {
+  font-size: 120rpx;
+  margin-bottom: 24rpx;
+}
+
+.empty-state .empty-text {
+  color: #8A9A8C;
+  font-size: 28rpx;
+}
+
+.loading-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40rpx;
+}
+
+.icon {
+  width: 32rpx;
+  height: 32rpx;
+  display: inline-block;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+
+.icon-sm {
+  width: 28rpx;
+  height: 28rpx;
+}
+
+.icon-md {
+  width: 36rpx;
+  height: 36rpx;
+}
+
+.icon-lg {
+  width: 44rpx;
+  height: 44rpx;
+}

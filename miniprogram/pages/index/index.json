@@ -1,0 +1,5 @@
+{
+  "navigationBarTitleText": "旅行日记",
+  "enablePullDownRefresh": true,
+  "onReachBottomDistance": 100
+}

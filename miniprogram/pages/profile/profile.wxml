@@ -1,0 +1,91 @@
+<view class="profile-page">
+  <!-- 用户信息卡 -->
+  <view class="user-card">
+    <view class="user-info-row">
+      <image class="user-avatar" src="{{userInfo.avatar}}" mode="aspectFill" wx:if="{{userInfo.avatar}}" bindtap="changeAvatar"></image>
+      <view class="user-avatar user-avatar-default" wx:else bindtap="changeAvatar">
+        <view class="svg-icon svg-icon-xl icon-user"></view>
+      </view>
+      <view class="user-detail">
+        <text class="user-name">{{userInfo.nickname || '旅行者'}}</text>
+        <text class="user-id">ID: {{userInfo.userId}}</text>
+      </view>
+      <view class="btn-edit" bindtap="editProfile">编辑</view>
+    </view>
+
+    <view class="stats-row">
+      <view class="stat-block">
+        <text class="stat-num">{{stats.diaryCount || 0}}</text>
+        <text class="stat-label">日记</text>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-block">
+        <text class="stat-num">{{stats.planCount || 0}}</text>
+        <text class="stat-label">行程</text>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-block">
+        <text class="stat-num">{{stats.likeReceived || 0}}</text>
+        <text class="stat-label">获赞</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 我的日记 -->
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">我的日记</text>
+    </view>
+
+    <view class="my-diary-list">
+      <view class="my-diary-item" wx:for="{{myDiaries}}" wx:key="diaryId" bindtap="goDiaryDetail" data-id="{{item.diaryId}}">
+        <image class="diary-thumb" src="{{item.coverImage}}" mode="aspectFill" wx:if="{{item.coverImage}}"></image>
+        <view class="diary-thumb diary-thumb-default" wx:else>
+          <view class="svg-icon svg-icon-xl icon-map"></view>
+        </view>
+        <view class="diary-brief">
+          <text class="diary-name">{{item.title}}</text>
+          <view class="diary-loc" wx:if="{{item.location}}"><view class="svg-icon svg-icon-sm icon-location"></view><text>{{item.location}}</text></view>
+          <view class="diary-bottom">
+            <text class="diary-date">{{item.createTime}}</text>
+            <view class="diary-stat"><view class="svg-icon svg-icon-sm icon-heart"></view><text>{{item.likeCount}}</text><view class="svg-icon svg-icon-sm icon-message" style="margin-left:12rpx;"></view><text>{{item.commentCount}}</text></view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="empty-state" wx:if="{{myDiaries.length === 0}}">
+      <text class="empty-text">还没有发布日记</text>
+    </view>
+  </view>
+
+  <!-- 相册/照片墙 -->
+  <view class="section" wx:if="{{albumPhotos.length > 0}}">
+    <view class="section-header">
+      <text class="section-title">我的相册</text>
+      <text class="album-count">{{albumPhotos.length}}张</text>
+    </view>
+    <view class="album-grid">
+      <image class="album-photo" wx:for="{{albumPhotos}}" wx:key="index" src="{{item}}" mode="aspectFill" bindtap="previewAlbum" data-index="{{index}}"></image>
+    </view>
+  </view>
+
+  <!-- 功能菜单 -->
+  <view class="menu-section">
+    <view class="menu-item" bindtap="shareApp">
+      <view class="svg-icon icon-share"></view>
+      <text class="menu-text">分享应用</text>
+      <view class="svg-icon svg-icon-sm icon-chevron"></view>
+    </view>
+    <view class="menu-item" bindtap="goAbout">
+      <view class="svg-icon icon-edit"></view>
+      <text class="menu-text">关于系统</text>
+      <view class="svg-icon svg-icon-sm icon-chevron"></view>
+    </view>
+    <view class="menu-item" bindtap="logout">
+      <view class="svg-icon icon-close"></view>
+      <text class="menu-text">退出登录</text>
+      <view class="svg-icon svg-icon-sm icon-chevron"></view>
+    </view>
+  </view>
+</view>

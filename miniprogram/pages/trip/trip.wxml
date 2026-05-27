@@ -1,0 +1,67 @@
+<view class="trip-page">
+  <view class="page-header">
+    <text class="page-title">我的行程</text>
+    <view class="btn-create" bindtap="showCreateForm">+ 新建行程</view>
+  </view>
+
+  <!-- 新建行程表单 -->
+  <view class="create-modal" wx:if="{{showForm}}">
+    <view class="modal-mask" bindtap="hideCreateForm"></view>
+    <view class="modal-content">
+      <text class="modal-title">{{editingPlanId ? '编辑行程' : '新建行程'}}</text>
+      <view class="form-group">
+        <text class="form-label">行程名称</text>
+        <input class="form-input" placeholder="如：云南七日游" value="{{formTitle}}" bindinput="onFormInput" data-field="formTitle" />
+      </view>
+      <view class="form-group">
+        <text class="form-label">开始日期</text>
+        <picker mode="date" value="{{formStartTime}}" bindchange="onDateChange" data-field="formStartTime">
+          <view class="form-input picker-val">{{formStartTime || '选择开始日期'}}</view>
+        </picker>
+      </view>
+      <view class="form-group">
+        <text class="form-label">结束日期</text>
+        <picker mode="date" value="{{formEndTime}}" bindchange="onDateChange" data-field="formEndTime">
+          <view class="form-input picker-val">{{formEndTime || '选择结束日期'}}</view>
+        </picker>
+      </view>
+      <view class="form-group">
+        <text class="form-label">行程描述</text>
+        <textarea class="form-textarea" placeholder="简单描述这次行程..." value="{{formDesc}}" bindinput="onFormInput" data-field="formDesc" />
+      </view>
+      <view class="modal-actions">
+        <button class="btn-cancel" bindtap="hideCreateForm">取消</button>
+        <button class="btn-confirm" bindtap="submitPlan">确定</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 行程列表 -->
+  <view class="trip-list">
+    <view class="trip-card" wx:for="{{plans}}" wx:key="planId" bindtap="goTripDetail" data-id="{{item.planId}}">
+      <image class="trip-cover" src="{{item.coverImage}}" mode="aspectFill" wx:if="{{item.coverImage}}"></image>
+      <view class="trip-cover trip-cover-default" wx:else>
+        <view class="svg-icon svg-icon-xl icon-map"></view>
+      </view>
+      <view class="trip-info">
+        <text class="trip-title">{{item.title}}</text>
+        <text class="trip-date">{{item.startTime}} ~ {{item.endTime}}</text>
+        <text class="trip-desc" wx:if="{{item.description}}">{{item.description}}</text>
+        <view class="trip-meta">
+          <view class="spot-badge">
+            <text>{{item.spotCount || 0}} 个景点</text>
+          </view>
+        </view>
+      </view>
+      <view class="trip-actions" catchtap="onTripAction" data-id="{{item.planId}}">
+        <view class="svg-icon icon-more"></view>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty-state" wx:if="{{!loading && plans.length === 0}}">
+    <view class="svg-icon svg-icon-xl icon-map"></view>
+    <text class="empty-text">还没有行程计划</text>
+    <text class="empty-text">点击右上角创建你的第一个行程</text>
+  </view>
+</view>

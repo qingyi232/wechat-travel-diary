@@ -1,0 +1,245 @@
+.profile-page {
+  padding: 24rpx 32rpx;
+  padding-bottom: 40rpx;
+}
+
+.user-card {
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  padding: 36rpx;
+  box-shadow: 0 2rpx 20rpx rgba(44, 62, 45, 0.08);
+  margin-bottom: 24rpx;
+}
+
+.user-info-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 32rpx;
+}
+
+.user-avatar {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  margin-right: 24rpx;
+  border: 4rpx solid #D4E8DE;
+}
+
+.user-avatar-default {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #E8F0E9;
+  font-size: 60rpx;
+}
+
+.user-detail {
+  flex: 1;
+}
+
+.user-name {
+  display: block;
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #2C3E2D;
+}
+
+.user-id {
+  display: block;
+  font-size: 24rpx;
+  color: #8A9A8C;
+  margin-top: 4rpx;
+}
+
+.btn-edit {
+  padding: 10rpx 24rpx;
+  border: 2rpx solid #3A7D6A;
+  color: #3A7D6A;
+  border-radius: 24rpx;
+  font-size: 24rpx;
+}
+
+.stats-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding-top: 24rpx;
+  border-top: 1rpx solid #F0F3F0;
+}
+
+.stat-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stat-num {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #3A7D6A;
+}
+
+.stat-label {
+  font-size: 24rpx;
+  color: #8A9A8C;
+  margin-top: 4rpx;
+}
+
+.stat-divider {
+  width: 1rpx;
+  height: 48rpx;
+  background: #E8EDE9;
+}
+
+.section {
+  margin-bottom: 24rpx;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #2C3E2D;
+}
+
+.my-diary-item {
+  display: flex;
+  background: #FFFFFF;
+  border-radius: 16rpx;
+  overflow: hidden;
+  margin-bottom: 16rpx;
+  box-shadow: 0 2rpx 12rpx rgba(44, 62, 45, 0.05);
+}
+
+.diary-thumb {
+  width: 180rpx;
+  height: 160rpx;
+  flex-shrink: 0;
+}
+
+.diary-thumb-default {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #E8F0E9;
+  font-size: 48rpx;
+}
+
+.diary-brief {
+  flex: 1;
+  padding: 16rpx 20rpx;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.diary-name {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #2C3E2D;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+  overflow: hidden;
+}
+
+.diary-loc {
+  display: flex;
+  align-items: center;
+  font-size: 22rpx;
+  color: #3A7D6A;
+}
+
+.diary-loc .svg-icon {
+  margin-right: 4rpx;
+}
+
+.diary-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.diary-date {
+  font-size: 22rpx;
+  color: #B0BFB2;
+}
+
+.diary-stat {
+  display: flex;
+  align-items: center;
+  font-size: 22rpx;
+  color: #8A9A8C;
+}
+
+.diary-stat .svg-icon {
+  margin-right: 4rpx;
+}
+
+.album-count {
+  font-size: 24rpx;
+  color: #8A9A8C;
+}
+
+.album-grid {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.album-photo {
+  width: 32%;
+  height: 200rpx;
+  border-radius: 12rpx;
+  margin-right: 2%;
+  margin-bottom: 12rpx;
+}
+
+.album-photo:nth-child(3n) {
+  margin-right: 0;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 40rpx 0;
+}
+
+.empty-text {
+  font-size: 26rpx;
+  color: #B0BFB2;
+}
+
+.menu-section {
+  background: #FFFFFF;
+  border-radius: 20rpx;
+  overflow: hidden;
+  box-shadow: 0 2rpx 12rpx rgba(44, 62, 45, 0.05);
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  padding: 28rpx 32rpx;
+  border-bottom: 1rpx solid #F5F8F5;
+}
+
+.menu-item:last-child {
+  border-bottom: none;
+}
+
+.menu-text {
+  flex: 1;
+  font-size: 28rpx;
+  color: #2C3E2D;
+  margin-left: 20rpx;
+}
+
+.menu-arrow {
+  font-size: 24rpx;
+  color: #B0BFB2;
+}

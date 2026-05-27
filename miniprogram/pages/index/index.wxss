@@ -1,0 +1,294 @@
+.index-page {
+  padding-bottom: 30rpx;
+}
+
+.location-bar {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 32rpx;
+  background: #FFFFFF;
+  border-bottom: 1rpx solid #F0F3F0;
+}
+
+.loc-icon {
+  font-size: 32rpx;
+  margin-right: 12rpx;
+}
+
+.loc-text {
+  flex: 1;
+  font-size: 26rpx;
+  color: #2C3E2D;
+}
+
+.loc-coords {
+  font-size: 22rpx;
+  color: #B0BFB2;
+  margin-right: 8rpx;
+}
+
+.loc-arrow {
+  font-size: 24rpx;
+  color: #8A9A8C;
+}
+
+.section {
+  padding: 24rpx 32rpx 0;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20rpx;
+}
+
+.section-title {
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #2C3E2D;
+}
+
+.tab-switch {
+  display: flex;
+  background: #F0F4F1;
+  border-radius: 24rpx;
+  padding: 4rpx;
+}
+
+.tab-item {
+  padding: 8rpx 24rpx;
+  font-size: 24rpx;
+  color: #8A9A8C;
+  border-radius: 20rpx;
+}
+
+.tab-item.active {
+  background: #3A7D6A;
+  color: #FFFFFF;
+}
+
+.rec-scroll {
+  white-space: nowrap;
+  margin-bottom: 16rpx;
+}
+
+.rec-card {
+  display: inline-block;
+  width: 280rpx;
+  margin-right: 20rpx;
+  background: #FFFFFF;
+  border-radius: 16rpx;
+  overflow: hidden;
+  box-shadow: 0 2rpx 12rpx rgba(44, 62, 45, 0.06);
+  vertical-align: top;
+}
+
+.rec-image {
+  width: 280rpx;
+  height: 180rpx;
+}
+
+.rec-info {
+  padding: 16rpx;
+}
+
+.rec-name {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #2C3E2D;
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rec-meta {
+  display: flex;
+  align-items: center;
+  margin-top: 8rpx;
+}
+
+.rec-rating {
+  font-size: 22rpx;
+  color: #D4A574;
+  margin-right: 16rpx;
+}
+
+.rec-distance {
+  font-size: 22rpx;
+  color: #8A9A8C;
+}
+
+.rec-coords {
+  font-size: 20rpx;
+  color: #B0BFB2;
+  margin-top: 4rpx;
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rec-category, .rec-desc {
+  font-size: 22rpx;
+  color: #8A9A8C;
+  margin-top: 4rpx;
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.header-btns {
+  display: flex;
+  align-items: center;
+}
+
+.header-btns > view {
+  margin-left: 12rpx;
+}
+
+.btn-checkin {
+  padding: 8rpx 24rpx;
+  background: #E8A87C;
+  color: #FFFFFF;
+  border-radius: 24rpx;
+  font-size: 24rpx;
+  font-weight: 500;
+}
+
+.btn-add {
+  padding: 8rpx 24rpx;
+  background: #3A7D6A;
+  color: #FFFFFF;
+  border-radius: 24rpx;
+  font-size: 24rpx;
+  font-weight: 500;
+}
+
+.diary-list {
+  padding-bottom: 20rpx;
+}
+
+.diary-card {
+  background: #FFFFFF;
+  border-radius: 20rpx;
+  overflow: hidden;
+  margin-bottom: 24rpx;
+  box-shadow: 0 2rpx 16rpx rgba(44, 62, 45, 0.06);
+}
+
+.diary-cover {
+  width: 100%;
+  height: 360rpx;
+}
+
+.diary-body {
+  padding: 24rpx;
+}
+
+.diary-author {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.diary-author .avatar-sm {
+  width: 52rpx;
+  height: 52rpx;
+  border-radius: 50%;
+  margin-right: 14rpx;
+}
+
+.author-name {
+  font-size: 26rpx;
+  color: #2C3E2D;
+  font-weight: 500;
+  flex: 1;
+}
+
+.diary-time {
+  font-size: 22rpx;
+  color: #B0BFB2;
+}
+
+.diary-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #2C3E2D;
+  display: block;
+  margin-bottom: 10rpx;
+}
+
+.diary-excerpt {
+  font-size: 26rpx;
+  color: #6B7C6D;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  line-height: 1.7;
+}
+
+.diary-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 20rpx;
+  padding-top: 16rpx;
+  border-top: 1rpx solid #F0F3F0;
+}
+
+.diary-location {
+  display: flex;
+  align-items: center;
+  font-size: 22rpx;
+  color: #3A7D6A;
+}
+
+.loc-pin {
+  margin-right: 4rpx;
+}
+
+.diary-stats {
+  display: flex;
+  align-items: center;
+}
+
+.stat-item {
+  display: flex;
+  align-items: center;
+  font-size: 24rpx;
+  color: #8A9A8C;
+  margin-left: 24rpx;
+}
+
+.stat-item .svg-icon {
+  margin-right: 4rpx;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 80rpx 0;
+}
+
+.empty-icon {
+  width: 80rpx;
+  height: 80rpx;
+  margin-bottom: 16rpx;
+}
+
+.empty-text {
+  font-size: 26rpx;
+  color: #B0BFB2;
+}
+
+.loading-more, .no-more {
+  text-align: center;
+  padding: 30rpx;
+  font-size: 24rpx;
+  color: #B0BFB2;
+}

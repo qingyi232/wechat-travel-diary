@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300" fill="none">
+  <rect width="400" height="300" fill="#F0F2EE"/>
+  <g transform="translate(170,110)">
+    <rect x="5" y="8" width="50" height="40" rx="4" stroke="#B0BFB2" stroke-width="2" fill="none"/>
+    <circle cx="20" cy="24" r="5" stroke="#B0BFB2" stroke-width="2" fill="none"/>
+    <polyline points="10,42 22,30 32,38 40,28 50,38" stroke="#B0BFB2" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="200" y="190" text-anchor="middle" fill="#B0BFB2" font-size="14" font-family="sans-serif">暂无图片</text>
+</svg>

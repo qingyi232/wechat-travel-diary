@@ -1,0 +1,82 @@
+<view class="trip-detail-page" wx:if="{{plan}}">
+  <!-- 行程头部 -->
+  <view class="trip-header">
+    <image class="trip-bg" src="{{plan.coverImage}}" mode="aspectFill" wx:if="{{plan.coverImage}}"></image>
+    <view class="trip-bg trip-bg-default" wx:else></view>
+    <view class="header-overlay">
+      <text class="trip-name">{{plan.title}}</text>
+      <text class="trip-period">{{plan.startTime}} ~ {{plan.endTime}}</text>
+    </view>
+  </view>
+
+  <!-- 行程描述 -->
+  <view class="desc-card" wx:if="{{plan.description}}">
+    <text class="desc-text">{{plan.description}}</text>
+  </view>
+
+  <!-- 景点列表 -->
+  <view class="spots-section">
+    <view class="section-header">
+      <text class="section-title">景点安排 ({{spots.length}})</text>
+      <view class="btn-add-spot" bindtap="showSpotForm">+ 添加景点</view>
+    </view>
+
+    <view class="spot-timeline">
+      <view class="spot-item" wx:for="{{spots}}" wx:key="spotId">
+        <view class="timeline-dot"></view>
+        <view class="timeline-line" wx:if="{{index < spots.length - 1}}"></view>
+        <view class="spot-card">
+          <image class="spot-cover" src="{{item.coverImage}}" mode="aspectFill" wx:if="{{item.coverImage}}"></image>
+          <view class="spot-info">
+            <text class="spot-name">{{item.spotName}}</text>
+            <text class="spot-address" wx:if="{{item.address}}">{{item.address}}</text>
+            <view class="spot-coords" wx:if="{{item.longitude}}">
+              <text>经度: {{item.longitude}} | 纬度: {{item.latitude}}</text>
+            </view>
+            <text class="spot-time" wx:if="{{item.visitTime}}">{{item.visitTime}}</text>
+          </view>
+          <view class="spot-delete" catchtap="deleteSpot" data-id="{{item.spotId}}"><view class="svg-icon svg-icon-sm icon-close"></view></view>
+        </view>
+      </view>
+    </view>
+
+    <view class="empty-spots" wx:if="{{spots.length === 0}}">
+      <view class="svg-icon svg-icon-xl icon-location"></view>
+      <text class="empty-text">还没有添加景点</text>
+    </view>
+  </view>
+
+  <!-- 添加景点弹窗 -->
+  <view class="create-modal" wx:if="{{showForm}}">
+    <view class="modal-mask" bindtap="hideSpotForm"></view>
+    <view class="modal-content">
+      <text class="modal-title">添加景点</text>
+      <view class="form-group">
+        <text class="form-label">景点名称</text>
+        <input class="form-input" placeholder="如：故宫博物院" value="{{spotName}}" bindinput="onSpotInput" data-field="spotName" />
+      </view>
+      <view class="form-group">
+        <text class="form-label">地址</text>
+        <input class="form-input" placeholder="输入或选择地址" value="{{spotAddress}}" bindinput="onSpotInput" data-field="spotAddress" />
+      </view>
+      <view class="form-group">
+        <text class="form-label">位置定位</text>
+        <view class="location-picker" bindtap="chooseSpotLocation">
+          <view class="svg-icon svg-icon-sm icon-location"></view>
+          <text wx:if="{{spotLng}}">经度:{{spotLng}} 纬度:{{spotLat}}</text>
+          <text wx:else class="loc-placeholder">点击地图选点（获取经纬度）</text>
+        </view>
+      </view>
+      <view class="form-group">
+        <text class="form-label">游玩时间</text>
+        <picker mode="date" value="{{spotVisitTime}}" bindchange="onSpotDateChange">
+          <view class="form-input picker-val">{{spotVisitTime || '选择日期'}}</view>
+        </picker>
+      </view>
+      <view class="modal-actions">
+        <button class="btn-cancel" bindtap="hideSpotForm">取消</button>
+        <button class="btn-confirm" bindtap="submitSpot">添加</button>
+      </view>
+    </view>
+  </view>
+</view>
